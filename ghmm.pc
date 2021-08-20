@@ -1,0 +1,13 @@
+#prefix=/usr
+prefix=/home/omsai/.apps/ghmm
+includedir=${prefix}/include
+#libdir=${prefix}/lib/x86_64-linux-gnu
+libdir=${prefix}/lib
+
+Name: GHMM
+Description: General Hidden Markov Model library (GHMM)
+Version: 0.9-rc3
+URL: http://ghmm.org
+Libs: -L${libdir} -lghmm
+Libs.private: -lm -lpthread -lxml2
+Cflags: -I${includedir} -I${includedir}/libxml2
