@@ -1,8 +1,6 @@
 #include <assert.h>
-#include <stdlib.h>
 
-#include "ghmm/ghmm.h"
-#include "ghmm/model.h"
+#include "tssghmm.h"
 
 void
 model_tsshmm(ghmm_dmodel** model)
@@ -121,26 +119,4 @@ model_tsshmm(ghmm_dmodel** model)
 
   /* Validate the model. */
   assert(ghmm_dmodel_check(*model) == 0);
-}
-
-int
-main()
-{
-  /* Enable debug logging. */
-  ghmm_set_loglevel(4);		/* LDEBUG */
-
-  /* Initialize model. */
-  ghmm_dmodel* model = NULL;
-  model_tsshmm(&model);
-  
-  /* Print probability matrices. */
-  fprintf(stdout, "Transition matrix: \n");
-  ghmm_dmodel_A_print(stdout, model, "", " ", "\n");
-  fprintf(stdout, "Emission matrix: \n");
-  ghmm_dmodel_B_print(stdout, model, "", " ", "\n");
-
-  /* Cleanup the model. */
-  ghmm_dmodel_free(&model);
-
-  return 0;
 }
