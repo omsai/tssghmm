@@ -1,3 +1,13 @@
+/** @file
+
+    @brief Does the model converge to a generated sequence?
+
+    Check transition and emission tolerance after training.  Viterbi
+    inference on this somewhat complex model is only about 93%, so
+    it's not surprising to have to set 7% and 5% error margins on the
+    trained transition and emission matrices.
+ */
+
 #include <assert.h>
 
 #include <ghmm/reestimate.h>

@@ -1,2 +1,5 @@
 # Meson build directories.
 build*/
+
+# Doxygen build and theme directories.
+doc/

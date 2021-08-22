@@ -1,7 +1,24 @@
+/** @file
+
+    @brief Generate pre-designed hidden Markov models.
+ */
+
 #include <assert.h>
 
 #include "tssghmm.h"
 
+/** Transcription start site discovery using 7-state HMM.
+
+    This model was published in Core et al 2014 (doi:10.1038/ng.3142),
+    providing the means to use signal and background nascent RNA
+    sequencing data and use regions of enrichment, depletion and no
+    signal to predict promoter regions.  The promoter regions are then
+    used to find transcription start sites, although that processing
+    step downstream from this HMM; the goal of the HMM is to find
+    putative gene promoters and enhancers containing TSSs.
+
+    @param model Output pointer to initialized 7-state TSS HMM.
+ */
 void
 model_tsshmm(ghmm_dmodel** model)
 {

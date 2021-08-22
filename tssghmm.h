@@ -1,3 +1,8 @@
+/** @file
+
+    @brief Primary API header.
+ */
+
 #ifndef TSSGHMM_H
 #define TSSGHMM_H
 

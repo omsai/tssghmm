@@ -199,3 +199,16 @@ $ ninja -C build/ test
 
 Now when you run `gdb` or `valgrind` you will have more access to
 seeing the GHMM sources.
+
+# Build the documentation
+
+Initialize the submodule for the nicer CSS files, then generate the
+HTML and man documentation.
+
+```console
+$ git submodule init
+$ git submodule update
+$ doxygen Doxyfile
+$ man doc/man/man3/tssghmm.h.3
+$ xdg-open doc/html/index.html
+```

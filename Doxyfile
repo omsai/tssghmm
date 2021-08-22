@@ -1,0 +1,18 @@
+PROJECT_NAME           = "TSS GHMM"
+PROJECT_NUMBER         = 0.1-dev
+PROJECT_BRIEF          = "Transcription start site (TSS) hidden Markov model, built against the general hidden Markov model (GHMM) library"
+OUTPUT_DIRECTORY       = doc
+OPTIMIZE_OUTPUT_FOR_C  = YES
+FILE_PATTERNS          = *.c \
+                         *.h \
+                         *.md
+USE_MDFILE_AS_MAINPAGE = README.md
+WARN_IF_UNDOCUMENTED   = YES
+EXCLUDE_SYMBOLS        = main
+QUIET                  = YES
+GENERATE_HTML          = YES
+HTML_EXTRA_STYLESHEET  = doxygen-awesome-css/doxygen-awesome.css doxygen-awesome-css/doxygen-awesome-sidebar-only.css
+GENERATE_TREEVIEW      = YES
+GENERATE_LATEX         = NO
+GENERATE_MAN           = YES
+CLASS_DIAGRAMS         = NO

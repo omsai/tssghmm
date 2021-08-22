@@ -1,9 +1,27 @@
+/** @file
+
+    @brief Do parameters monotonically converge?
+
+    It's not clear why the L2-norms are not monotonic.
+*/
+
 #include <assert.h>
 
 #include <ghmm/reestimate.h>
 
 #include "tssghmm.h"
 
+/** Free the previous model and copy the current model as the "new"
+    previous model.
+
+    This inefficient set of memory allocations and deallocations is
+    unfortunately necessary because there introspection of function
+    parameters during training is limited and there are no callback
+    functions.  This inefficiency is acceptable for tests, and in
+    practise, we would not introspect model state during training; the
+    GHMM model itself is open, but the training process, by design, is
+    not as open.
+*/
 void
 reset_prev(ghmm_dmodel* models[2])
 {

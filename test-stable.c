@@ -1,3 +1,11 @@
+/** @file
+
+    @brief Does the model remain at the optimal parameters?
+
+    Interestingly, the model parameters worsen but it does report an
+    error.
+*/
+
 #include <assert.h>
 
 #include <ghmm/reestimate.h>
