@@ -40,11 +40,12 @@ main()
   /* Verify the changed model trained on data from the true model
      converges to the true parameters. */
   ghmm_dseq* seq =
-    /* Surprisingly, the global_len of 33e6 int works but going just one higher
-       to 34e6 always fails with SIGSEGV.  Changing seq_number allows exceeding
-       the 33e6 global_len limit.  INT_MAX is 2.1 billion so not sure why 34
-       million fails. */
-    ghmm_dmodel_generate_sequences(expected, 12345, 33e6, 10, 1);
+    /* Surprisingly, the global_len of 33.5e6 int works but going just one
+       higher to 33.6e6 always fails with SIGSEGV.  Changing seq_number allows
+       exceeding the 33.5e6 global_len limit.  INT_MAX is 2.1 billion so not
+       sure why 34 million fails.  Similarly, seq_number also throws SIGSEGV
+       with 1.6e6 but works fine with 1.5e6. */
+    ghmm_dmodel_generate_sequences(expected, 12345, 10, 1.5e6, 1);
   int converged = ghmm_dmodel_baum_welch(model, seq);
   ghmm_dseq_free(&seq);
 
