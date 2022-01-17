@@ -93,7 +93,15 @@ Timeout:            0
 Full log written to /home/omsai/src/tssghmm/build/meson-logs/testlog.txt
 ```
 
-Building with meson
+# Skipping slow tests
+
+Some tests take the better part of an hour and use a lot of memory for
+simulations.  The slow test suite can be skipped with meson instead of ninja:
+
+```console
+$ cd build/
+$ meson test --no-suite slow
+```
 
 # Build the GHMM dependency from source
 

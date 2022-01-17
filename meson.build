@@ -26,3 +26,14 @@ test('tss training converges',
      executable('test-converge', 'test-converge.c',
 		link_with : lib, dependencies : ghmm),
      suite : 'train')
+
+test('tss training convergence from random initial values',
+     executable('test-converge-random', 'test-converge-random.c',
+		link_with : lib, dependencies : ghmm),
+     suite : 'train')
+
+test('tss training convergence within maximum sequence size limit',
+     executable('test-converge-limit', 'test-converge-limit.c',
+		link_with : lib, dependencies : ghmm),
+     timeout : 0,
+     suite : 'slow')

@@ -54,7 +54,7 @@ main()
   print_and_compare(diff_max, models);
   enum {TRANS, EMIS};
   assert(diff_max[TRANS] < 0.07);
-  assert(diff_max[EMIS] < 0.05);
+  assert(diff_max[EMIS] < 0.07);
 
   /* Cleanup models. */
   ghmm_dmodel_free(&model);
