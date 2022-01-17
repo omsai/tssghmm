@@ -39,13 +39,40 @@ main()
 
   /* Verify the changed model trained on data from the true model
      converges to the true parameters. */
-  ghmm_dseq* seq =
-    /* Surprisingly, the global_len of 33.5e6 int works but going just one
-       higher to 33.6e6 always fails with SIGSEGV.  Changing seq_number allows
-       exceeding the 33.5e6 global_len limit.  INT_MAX is 2.1 billion so not
-       sure why 34 million fails.  Similarly, seq_number also throws SIGSEGV
-       with 1.6e6 but works fine with 1.5e6. */
-    ghmm_dmodel_generate_sequences(expected, 12345, 10, 1.5e6, 1);
+  ghmm_dseq* seq =		/* global_len -------v    v------ seq_number */
+    ghmm_dmodel_generate_sequences(expected, 12345, 34e6, 1, 1);
+  /* There are limits to the global_len and seq_number arguments above of
+     ghmm_dmodel_generate_sequences().
+
+     seq_number throws SIGSEGV after 1.5e6, but this is an intentional
+     limitation of ghmm_dseq_calloc:
+
+       ERROR: sequence.c:ghmm_dseq_calloc(559):
+       Number of sequences 1600000 exceeds possible range 1500000
+
+     Setting the integer, global_len upto 33.5e6 works but going a little
+     higher to 33.6e6 always fails with SIGSEGV.  Sure, one can increase
+     seq_number to effectively exceeding this 33.5e6 global_len limit.  However
+     INT_MAX in <limits.h> is 2.1 billion so not sure why 33.6 million fails.
+     From gdb:
+
+       $ meson test --suite slow --gdb
+       ...
+       (gdb) run
+       ...
+       Program received signal SIGSEGV, Segmentation fault.
+       0x00007ffff7eca1f0 in ighmm_cmatrix_stat_alloc ()
+           from /lib/x86_64-linux-gnu/libghmm.so.1
+       (gdb) bt
+       #0  0x00007ffff7eca1f0 in ighmm_cmatrix_stat_alloc ()
+           from /lib/x86_64-linux-gnu/libghmm.so.1
+       #1  0x00007ffff7edee60 in ighmm_reestimate_alloc_matvek ()
+           from /lib/x86_64-linux-gnu/libghmm.so.1
+       #2  0x00007ffff7edfb75 in ghmm_dmodel_baum_welch_nstep ()
+           from /lib/x86_64-linux-gnu/libghmm.so.1
+       #3  0x000055555555535b in main () at ../test-converge-limit.c:54
+       (gdb)
+ */
   int converged = ghmm_dmodel_baum_welch(model, seq);
   ghmm_dseq_free(&seq);
 
